@@ -1,0 +1,126 @@
+#root {
+  --leading-tight: 1.25;
+  --animate-bounce: bounce 1s infinite;
+  --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --tw-border-style {
+    syntax: "*";
+    inherits: false;
+    initial-value: solid;
+}
+html{
+  scroll-behavior: smooth;
+}
+}
+body{
+  font-family: var(--font-sans);
+}
+.navbar .menu li a:hover{
+  color: #B91C1C;
+}
+.home-page .book-btn {
+  color: #c9a959;
+}
+.animate-bounce {
+  animation: var(--animate-bounce);
+}
+.border {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+}
+.menu-link {
+  position: relative;
+  display: inline-block;
+  /* padding: 8px 16px; */
+  border-radius: 8px;
+  color: #B91C1C;
+  font-weight: 600;
+  text-decoration: none;
+  overflow: hidden;
+  transition: color 0.4s ease;
+}
+
+.menu-link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: #B91C1C;
+  border-radius: 8px;
+  transform: scale(0);
+  opacity: 0;
+  transition: all 0.4s ease;
+  z-index: -1;
+}
+
+.menu-link:hover::before {
+  transform: scale(1);
+  opacity: 0.15; /* change to 1 if you want full red */
+}
+
+.enroll-btn {
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(135deg, #B91C1C, #7F1D1D);
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1.2);
+  box-shadow: 0 4px 12px rgba(185, 28, 28, 0.3);
+  transform-style: preserve-3d;
+  overflow: hidden;
+}
+
+/* Radial Light Effect */
+.enroll-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50px;
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 255, 255, 0.25) 0%,
+    rgba(255, 255, 255, 0) 70%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* Hover */
+.enroll-btn:hover {
+  transform: scale(1.05) translateZ(10px);
+  background: linear-gradient(135deg, #991B1B, #7F1D1D);
+  box-shadow:
+    0 10px 20px rgba(185, 28, 28, 0.4),
+    0 6px 8px rgba(185, 28, 28, 0.3);
+  letter-spacing: 0.5px;
+}
+
+/* Light Animation */
+/* .enroll-btn:hover::before {
+  opacity: 1;
+  animation: magnetic-shift 2s infinite alternate ease-in-out;
+} */
+
+/* Animation Movement */
+@keyframes magnetic-shift {
+  0% { background-position: 0% 0%; }
+  25% { background-position: 100% 0%; }
+  50% { background-position: 100% 100%; }
+  75% { background-position: 0% 100%; }
+  100% { background-position: 0% 0%; }
+}
+
+/* Click Effect */
+.enroll-btn:active {
+  transform: scale(0.98);
+  box-shadow: 0 2px 6px rgba(185, 28, 28, 0.2);
+}
+
+@media screen and (max-width:1600px) {
+  .home-page .home-img{
+    height: 500px;
+  }  
+}
+@media screen and (max-width:1908px) {
+  .about-page .about{
+    font-size: 16px;
+  }
+}
